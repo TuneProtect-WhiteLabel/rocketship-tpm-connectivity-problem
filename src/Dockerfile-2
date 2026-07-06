@@ -1,0 +1,9 @@
+FROM eclipse-temurin:17-jdk
+
+WORKDIR /app
+
+COPY HttpsConnectivityTest_2.java .
+
+RUN javac HttpsConnectivityTest_2.java
+
+CMD ["java", "HttpsConnectivityTest_2"]

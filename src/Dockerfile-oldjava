@@ -1,0 +1,9 @@
+FROM eclipse-temurin:8-jre
+
+WORKDIR /app
+
+COPY HttpsConnectivityTest.java .
+
+RUN javac HttpsConnectivityTest.java
+
+CMD ["java", "HttpsConnectivityTest"]

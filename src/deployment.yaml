@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rocketcore-https-test
+  namespace: tpm-dev
+  labels:
+    app: rocketcore-https-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rocketcore-https-test
+  template:
+    metadata:
+      labels:
+        app: rocketcore-https-test
+    spec:
+      imagePullSecrets:
+        - name: regcred-dockerhub
+
+      containers:
+        - name: rocketcore-https-test
+          image: tuneprotectgroup/rocketcore-https-test:latest
+          imagePullPolicy: Always
+          env:
+            - name: INTERVAL_SECONDS
+              value: "60"
+            - name: JAVA_TOOL_OPTIONS
+              value: >-
+                -Djdk.tls.client.protocols=TLSv1.2
+                -Djdk.tls.namedGroups=secp256r1,secp384r1
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
